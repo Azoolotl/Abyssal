@@ -36,7 +36,7 @@ public final class OverdriveSurge {
     }
 
     public static void begin(ServerPlayerEntity player) {
-        ServerWorld world = (ServerWorld) player.getWorld();
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
         boolean previousNoGravity = player.hasNoGravity();
         player.setNoGravity(true);
         ACTIVE.put(player.getUuid(), new Cast(world.getRegistryKey(), previousNoGravity));
@@ -57,7 +57,7 @@ public final class OverdriveSurge {
 
         ServerWorld world = (ServerWorld) caster.getWorld();
         cast.ticks++;
-        Vec3d center = caster.getPos();
+        Vec3d center = caster.getEntityPos();
 
         if (cast.ticks <= 10) {
             // Controlled lift: 0.1 blocks per tick for one block of total rise.
@@ -191,7 +191,7 @@ public final class OverdriveSurge {
     private static boolean canBreak(ServerPlayerEntity player, ServerWorld world,
                                     BlockPos pos, BlockState state) {
         if (state.isAir() || !state.getFluidState().isEmpty()) return false;
-        if (pos.getY() <= world.getBottomY() || pos.getY() >= world.getTopY()) return false;
+        if (world.isOutOfHeightLimit(pos)) return false;
         if (state.isOf(Blocks.BEDROCK) || state.isOf(Blocks.OBSIDIAN)) return false;
         if (state.hasBlockEntity() || state.getHardness(world, pos) < 0.0F) return false;
         return player.canModifyAt(world, pos);
