@@ -49,13 +49,13 @@ public final class OverdriveSurge {
         Cast cast = ACTIVE.get(caster.getUuid());
         if (cast == null) return;
 
-        if (!caster.getWorld().getRegistryKey().equals(cast.dimension)) {
+        if (!caster.getEntityWorld().getRegistryKey().equals(cast.dimension)) {
             caster.setNoGravity(cast.previousNoGravity);
             ACTIVE.remove(caster.getUuid());
             return;
         }
 
-        ServerWorld world = (ServerWorld) caster.getWorld();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
         cast.ticks++;
         Vec3d center = caster.getEntityPos();
 
@@ -96,12 +96,12 @@ public final class OverdriveSurge {
     }
 
     private static void pullNearbyEntities(ServerPlayerEntity caster, Cast cast) {
-        ServerWorld world = (ServerWorld) caster.getWorld();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
         Box bounds = caster.getBoundingBox().expand(14.0D);
-        Vec3d center = caster.getPos();
+        Vec3d center = caster.getEntityPos();
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, bounds,
                 entity -> entity != caster && entity.isAlive() && entity.squaredDistanceTo(caster) <= 196.0D)) {
-            Vec3d delta = center.subtract(target.getPos());
+            Vec3d delta = center.subtract(target.getEntityPos());
             if (delta.lengthSquared() < 0.01D) continue;
             Vec3d pull = delta.normalize().multiply(0.22D);
             Vec3d velocity = target.getVelocity();
@@ -113,8 +113,8 @@ public final class OverdriveSurge {
     }
 
     private static void detonate(ServerPlayerEntity caster, Cast cast) {
-        ServerWorld world = (ServerWorld) caster.getWorld();
-        Vec3d center = caster.getPos();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
+        Vec3d center = caster.getEntityPos();
         BlockPos centerPos = BlockPos.ofFloored(center);
         int radius = 8;
 
@@ -138,7 +138,7 @@ public final class OverdriveSurge {
         );
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, blastBounds,
                 entity -> entity != caster && entity.isAlive() && entity.squaredDistanceTo(caster) <= 64.0D)) {
-            Vec3d away = target.getPos().subtract(center);
+            Vec3d away = target.getEntityPos().subtract(center);
             if (away.lengthSquared() < 1.0E-4D) {
                 away = caster.getRotationVec(1.0F);
             }
@@ -167,7 +167,7 @@ public final class OverdriveSurge {
     }
 
     private static void igniteSurface(ServerPlayerEntity caster, BlockPos center) {
-        ServerWorld world = (ServerWorld) caster.getWorld();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
         int placed = 0;
         for (int attempt = 0; attempt < 42 && placed < 18; attempt++) {
             double angle = world.getRandom().nextDouble() * Math.PI * 2.0D;
