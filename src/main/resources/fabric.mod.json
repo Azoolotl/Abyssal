@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "id": "abyssal",
+  "id": "abyssal_juggernaut",
   "version": "${version}",
-  "name": "Abyssal",
-  "description": "The Heart of the Abyss and the Juggernaut artifact.",
+  "name": "Abyssal Juggernaut",
+  "description": "Claim the Heart of the Abyss and become an unstoppable force of destruction.",
   "authors": ["Azoolotl"],
-  "license": "All-Rights-Reserved",
+  "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "com.azoolotl.abyssal.AbyssalMod"
-    ]
+    "main": ["com.azoolotl.abyssal.AbyssalJuggernaut"],
+    "client": ["com.azoolotl.abyssal.client.AbyssalJuggernautClient"]
   },
+  "mixins": ["abyssal_juggernaut.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "1.21.11",
+    "minecraft": "~1.21.11",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": ">=0.141.6"
   }
 }

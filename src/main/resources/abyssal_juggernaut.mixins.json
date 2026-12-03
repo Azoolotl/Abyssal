@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "com.azoolotl.abyssal.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "InventoryMixin",
+    "SlotMixin",
+    "ScreenHandlerMixin",
+    "HopperBlockEntityMixin",
+    "PlayerEntityMixin",
+    "ServerPlayerEntityMixin",
+    "LivingEntityMixin",
+    "EnderPearlItemMixin",
+    "PlayerInventoryMixin",
+    "ItemEntityMixin",
+    "CrossbowItemMixin",
+    "ProjectileEntityMixin",
+    "PlayerCombatMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
