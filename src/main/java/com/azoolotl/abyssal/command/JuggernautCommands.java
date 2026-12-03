@@ -35,10 +35,23 @@ public final class JuggernautCommands {
                                                 EntityArgumentType.getPlayer(context, "player")
                                         )))
                         )
+                        .then(literal("reset")
+                                .executes(context -> resetArtifact(context.getSource()))
+                        )
                 )
         );
 
-        AbyssalJuggernaut.LOGGER.info("Registered /juggernaut spawn.");
+        AbyssalJuggernaut.LOGGER.info("Registered /juggernaut spawn and /juggernaut reset.");
+    }
+
+    private static int resetArtifact(ServerCommandSource source) {
+        HeartIntegrity.resetArtifact(source.getServer());
+        source.sendFeedback(() -> Text.literal(
+                "The Heart of the Abyss has been reset. Its previous holder and all loaded copies have been cleared; /juggernaut spawn is available again."
+        ), true);
+        AbyssalJuggernaut.LOGGER.info("{} reset the Heart of the Abyss artifact.",
+                source.getName());
+        return 1;
     }
 
     private static int spawnAtSource(ServerCommandSource source) {
