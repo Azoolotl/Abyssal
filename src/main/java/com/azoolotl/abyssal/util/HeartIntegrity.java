@@ -58,6 +58,57 @@ public final class HeartIntegrity {
         world.spawnEntity(entity);
     }
 
+    /**
+     * Invalidates the old token, clears loaded Heart stacks immediately, and
+     * permits a fresh unique artifact to be created by /juggernaut spawn.
+     * Hearts in offline player data or unloaded chunks carry the old token and
+     * are rejected by the normal integrity reconciliation when they load.
+     */
+    public static void resetArtifact(MinecraftServer server) {
+        HeartState.get(server).resetArtifact();
+        destroyLoadedHearts(server);
+    }
+
+    private static void destroyLoadedHearts(MinecraftServer server) {
+        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+            PlayerInventory inventory = player.getInventory();
+            boolean inventoryChanged = false;
+
+            for (int slot = 0; slot < inventory.size(); slot++) {
+                if (HeartOfTheAbyssItem.isHeart(inventory.getStack(slot))) {
+                    inventory.setStack(slot, ItemStack.EMPTY);
+                    inventoryChanged = true;
+                }
+            }
+
+            ScreenHandler handler = player.currentScreenHandler;
+            for (Slot slot : handler.slots) {
+                if (slot.inventory != inventory && HeartOfTheAbyssItem.isHeart(slot.getStack())) {
+                    slot.setStack(ItemStack.EMPTY);
+                }
+            }
+
+            ItemStack cursorStack = handler.getCursorStack();
+            if (HeartOfTheAbyssItem.isHeart(cursorStack)) {
+                cursorStack.setCount(0);
+            }
+
+            if (inventoryChanged) {
+                inventory.markDirty();
+            }
+            handler.sendContentUpdates();
+        }
+
+        for (ServerWorld world : server.getWorlds()) {
+            for (Entity loadedEntity : world.iterateEntities()) {
+                if (loadedEntity instanceof ItemEntity itemEntity
+                        && HeartOfTheAbyssItem.isHeart(itemEntity.getStack())) {
+                    itemEntity.discard();
+                }
+            }
+        }
+    }
+
     /** Returns true when the canonical artifact is presently visible to the loaded server state. */
     public static boolean hasCanonicalHeart(MinecraftServer server) {
         HeartState state = HeartState.get(server);
