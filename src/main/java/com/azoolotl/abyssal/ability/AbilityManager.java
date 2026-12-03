@@ -48,7 +48,7 @@ public final class AbilityManager {
             return;
         }
 
-        ServerWorld playerWorld = (ServerWorld) player.getWorld();
+        ServerWorld playerWorld = (ServerWorld) player.getEntityWorld();
         MinecraftServer server = playerWorld.getServer();
         if (server == null) return;
 
