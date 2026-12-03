@@ -227,7 +227,7 @@ public final class DeathTransferManager {
         // Last-resort recovery: never silently lose the unique artifact if a
         // dimension refuses the original spawn during teardown or a race.
         ServerWorld overworld = server.getOverworld();
-        BlockPos spawnPos = overworld.getSpawnPoint().getPos();
+        BlockPos spawnPos = overworld.getSpawnPoint().getEntityPos();
         double fallbackX = spawnPos.getX() + 0.5;
         double fallbackY = spawnPos.getY() + 0.5;
         double fallbackZ = spawnPos.getZ() + 0.5;
