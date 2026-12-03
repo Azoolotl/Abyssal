@@ -6,6 +6,8 @@ import com.azoolotl.abyssal.util.HeartIntegrity;
 import com.azoolotl.abyssal.util.HeartState;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.command.argument.EntityArgumentType;
+import net.minecraft.command.permission.Permission;
+import net.minecraft.command.permission.PermissionLevel;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.command.ServerCommandSource;
@@ -24,7 +26,7 @@ public final class JuggernautCommands {
     public static void initialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(literal("juggernaut")
-                        .requires(source -> source.hasPermissionLevel(2))
+                        .requires(source -> source.getPermissions().hasPermission(new Permission.Level(PermissionLevel.GAMEMASTERS)))
                         .then(literal("spawn")
                                 .executes(context -> spawnAtSource(context.getSource()))
                                 .then(argument("player", EntityArgumentType.player())
@@ -66,7 +68,7 @@ public final class JuggernautCommands {
 
         ItemStack stack = HeartOfTheAbyssItem.createCanonicalStack(source.getServer());
         if (!target.getInventory().insertStack(stack)) {
-            boolean spawned = spawnProtectedItem((ServerWorld) target.getWorld(), target.getEntityPos(), stack);
+            boolean spawned = spawnProtectedItem((ServerWorld) target.getEntityWorld(), target.getEntityPos(), stack);
             if (!spawned) {
                 source.sendFeedback(() -> Text.literal("The Heart could not be inserted or safely dropped."), false);
                 return 0;
