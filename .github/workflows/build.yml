@@ -17,7 +17,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java 25 (Gradle runtime)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Java 21 (Minecraft toolchain)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -29,7 +35,10 @@ jobs:
           gradle-version: "9.8.0"
 
       - name: Build remapped mod JAR
-        run: gradle --no-daemon build
+        run: |
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          gradle --no-daemon build
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
