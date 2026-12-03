@@ -54,12 +54,12 @@ public final class TectonicSlam {
         Cast cast = ACTIVE.get(caster.getUuid());
         if (cast == null) return;
 
-        if (!caster.getWorld().getRegistryKey().equals(cast.dimension)) {
+        if (!caster.getEntityWorld().getRegistryKey().equals(cast.dimension)) {
             ACTIVE.remove(caster.getUuid());
             return;
         }
 
-        ServerWorld world = (ServerWorld) caster.getWorld();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
         cast.ticks++;
         spawnTelegraph(world, cast);
         if (cast.ticks >= TELEGRAPH_TICKS) {
@@ -93,7 +93,7 @@ public final class TectonicSlam {
     }
 
     private static void detonate(ServerPlayerEntity caster, Cast cast) {
-        ServerWorld world = (ServerWorld) caster.getWorld();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
         Vec3d side = new Vec3d(-cast.direction.z, 0.0D, cast.direction.x);
         int baseY = MathHelper.floor(cast.origin.y) - 1;
         int debrisCount = 0;
@@ -147,7 +147,7 @@ public final class TectonicSlam {
     }
 
     private static void damageTargets(ServerPlayerEntity caster, Cast cast) {
-        ServerWorld world = (ServerWorld) caster.getWorld();
+        ServerWorld world = (ServerWorld) caster.getEntityWorld();
         Vec3d side = new Vec3d(-cast.direction.z, 0.0D, cast.direction.x);
         Vec3d end = cast.origin.add(cast.direction.multiply(25.0D));
         Box bounds = new Box(
@@ -161,7 +161,7 @@ public final class TectonicSlam {
 
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, bounds,
                 entity -> entity != caster && entity.isAlive())) {
-            Vec3d offset = target.getPos().subtract(cast.origin);
+            Vec3d offset = target.getEntityPos().subtract(cast.origin);
             double along = offset.dotProduct(cast.direction);
             double across = Math.abs(offset.dotProduct(side));
             if (along < 0.0D || along > 25.0D || across > 2.5D
