@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "abyssal",
+  "version": "${version}",
+  "name": "Abyssal",
+  "description": "The Heart of the Abyss and the Juggernaut artifact.",
+  "authors": ["Azoolotl"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.azoolotl.abyssal.AbyssalMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
