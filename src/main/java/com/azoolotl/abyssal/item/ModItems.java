@@ -3,7 +3,7 @@ package com.azoolotl.abyssal.item;
 import com.azoolotl.abyssal.AbyssalJuggernaut;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
-import net.minecraft.item.Rarity;
+import net.minecraft.util.Rarity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
