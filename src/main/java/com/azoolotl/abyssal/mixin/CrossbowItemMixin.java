@@ -26,16 +26,12 @@ public abstract class CrossbowItemMixin {
                                          int index, float speed, float divergence, float yaw,
                                          LivingEntity target, CallbackInfo ci) {
         if (!(shooter instanceof ServerPlayerEntity serverPlayer)
-                || !(shooter.getWorld() instanceof ServerWorld world)
+                || !(shooter.getEntityWorld() instanceof ServerWorld world)
                 || !JuggernautUtil.hasHeart(serverPlayer)) {
             return;
         }
 
-        // Only crossbow projectiles receive the impact explosion tag.
         projectile.addCommandTag(JuggernautWeaponEffects.explosiveCrossbowTag());
-
-        // Multishot already makes its own three-shot fan. Add one extra pair
-        // once per crossbow discharge, not once for each vanilla multishot lane.
         if (index != 0) {
             return;
         }
