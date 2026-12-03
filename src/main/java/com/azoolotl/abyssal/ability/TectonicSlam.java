@@ -36,7 +36,7 @@ public final class TectonicSlam {
     }
 
     public static void begin(ServerPlayerEntity player) {
-        ServerWorld world = (ServerWorld) player.getWorld();
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
         Vec3d look = player.getRotationVec(1.0F);
         Vec3d direction = new Vec3d(look.x, 0.0D, look.z);
         if (direction.lengthSquared() < 1.0E-5D) {
@@ -44,7 +44,7 @@ public final class TectonicSlam {
         }
         direction = direction.normalize();
 
-        ACTIVE.put(player.getUuid(), new Cast(world.getRegistryKey(), player.getPos(), direction));
+        ACTIVE.put(player.getUuid(), new Cast(world.getRegistryKey(), player.getEntityPos(), direction));
         world.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.ENTITY_WARDEN_SONIC_BOOM, SoundCategory.PLAYERS, 1.7F, 0.62F);
         player.sendMessage(Text.literal("§5§lCATACLYSMIC FISSURE §7— §f0.75s"), true);
@@ -180,7 +180,7 @@ public final class TectonicSlam {
     private static boolean canBreak(ServerPlayerEntity player, ServerWorld world,
                                     BlockPos pos, BlockState state) {
         if (state.isAir() || !state.getFluidState().isEmpty()) return false;
-        if (pos.getY() <= world.getBottomY() || pos.getY() >= world.getTopY()) return false;
+        if (world.isOutOfHeightLimit(pos)) return false;
         if (state.isOf(Blocks.BEDROCK) || state.isOf(Blocks.OBSIDIAN)) return false;
         // This also protects chests, barrels, spawners, shulkers, and other block entities.
         if (state.hasBlockEntity() || state.getHardness(world, pos) < 0.0F) return false;
