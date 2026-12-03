@@ -1,0 +1,25 @@
+name: Extract Juggernaut source archive
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-source.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source archive
+        run: |
+          mkdir -p extracted
+          unzip -q Abyssal-Juggernaut-Part-7.zip -d extracted
+          test -d extracted/Abyssal-Juggernaut/src
+          find extracted/Abyssal-Juggernaut -maxdepth 3 -type f | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abyssal-source-extracted
+          path: extracted/Abyssal-Juggernaut/
+          if-no-files-found: error
