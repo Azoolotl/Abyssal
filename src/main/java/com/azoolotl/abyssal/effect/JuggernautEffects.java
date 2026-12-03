@@ -84,7 +84,7 @@ public final class JuggernautEffects {
     }
 
     private static void breakFragileCollisionBlocks(ServerPlayerEntity player) {
-        if (!(player.getWorld() instanceof ServerWorld world)) {
+        if (!(player.getEntityWorld() instanceof ServerWorld world)) {
             return;
         }
 
