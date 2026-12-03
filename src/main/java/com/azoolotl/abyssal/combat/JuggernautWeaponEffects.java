@@ -3,7 +3,7 @@ package com.azoolotl.abyssal.combat;
 import com.azoolotl.abyssal.util.JuggernautUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
-import net.minecraft.block.AbstractGlassBlock;
+import net.minecraft.block.TransparentBlock;
 import net.minecraft.block.PaneBlock;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
@@ -37,7 +37,7 @@ public final class JuggernautWeaponEffects {
 
     /** A strong radial blast without vanilla explosion grief bypassing claim checks. */
     public static void crossbowImpact(ServerPlayerEntity attacker, ProjectileEntity projectile, Vec3d center) {
-        if (!(attacker.getWorld() instanceof ServerWorld world) || !JuggernautUtil.hasHeart(attacker)) {
+        if (!(attacker.getEntityWorld() instanceof ServerWorld world) || !JuggernautUtil.hasHeart(attacker)) {
             return;
         }
 
@@ -62,7 +62,7 @@ public final class JuggernautWeaponEffects {
                 continue;
             }
 
-            Vec3d offset = victim.getPos().add(0.0, victim.getHeight() * 0.35, 0.0).subtract(center);
+            Vec3d offset = victim.getEntityPos().add(0.0, victim.getHeight() * 0.35, 0.0).subtract(center);
             double distance = offset.length();
             if (distance > CROSSBOW_BLAST_RADIUS) {
                 continue;
@@ -255,7 +255,7 @@ public final class JuggernautWeaponEffects {
                 || state.isOf(Blocks.ROOTED_DIRT)
                 || state.isOf(Blocks.GRAVEL)
                 || state.isOf(Blocks.SAND)
-                || state.getBlock() instanceof AbstractGlassBlock
+                || state.getBlock() instanceof TransparentBlock
                 || state.getBlock() instanceof PaneBlock;
     }
 
