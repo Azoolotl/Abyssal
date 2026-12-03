@@ -23,7 +23,7 @@ public final class HeartState extends PersistentState {
             DataFixTypes.LEVEL
     );
 
-    private final String token;
+    private String token;
     private boolean everSpawned;
 
     public HeartState() {
@@ -53,5 +53,15 @@ public final class HeartState extends PersistentState {
             everSpawned = true;
             markDirty();
         }
+    }
+
+    /**
+     * Invalidates every previously issued Heart token and makes the unique
+     * artifact available to /juggernaut spawn again.
+     */
+    public void resetArtifact() {
+        token = UUID.randomUUID().toString();
+        everSpawned = false;
+        markDirty();
     }
 }
