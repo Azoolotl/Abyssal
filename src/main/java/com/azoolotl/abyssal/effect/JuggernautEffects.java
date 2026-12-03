@@ -15,7 +15,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.block.AbstractGlassBlock;
+import net.minecraft.block.TransparentBlock;
 import net.minecraft.block.PaneBlock;
 
 /** Server-authoritative passive effects granted by the canonical Heart. */
@@ -71,7 +71,7 @@ public final class JuggernautEffects {
     }
 
     private static void spawnAbyssAura(ServerPlayerEntity player) {
-        if (!(player.getWorld() instanceof ServerWorld world)) {
+        if (!(player.getEntityWorld() instanceof ServerWorld world)) {
             return;
         }
 
@@ -140,7 +140,7 @@ public final class JuggernautEffects {
                 || state.isOf(Blocks.WALL_TORCH)
                 || state.isOf(Blocks.SOUL_TORCH)
                 || state.isOf(Blocks.SOUL_WALL_TORCH)
-                || state.getBlock() instanceof AbstractGlassBlock
+                || state.getBlock() instanceof TransparentBlock
                 || state.getBlock() instanceof PaneBlock;
     }
 }
