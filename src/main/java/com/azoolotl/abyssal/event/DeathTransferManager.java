@@ -14,6 +14,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -46,7 +47,7 @@ public final class DeathTransferManager {
 
     /** Called at the HEAD of ServerPlayerEntity.onDeath, before vanilla drops inventory. */
     public static void captureBeforeDeath(ServerPlayerEntity player) {
-        if (!(player.getWorld() instanceof ServerWorld world)) {
+        if (!(player.getEntityWorld() instanceof ServerWorld world)) {
             return;
         }
 
@@ -117,7 +118,7 @@ public final class DeathTransferManager {
             return;
         }
 
-        MinecraftServer server = deceased.getServer();
+        MinecraftServer server = ((ServerWorld) deceased.getEntityWorld()).getServer();
         if (server == null) {
             // This should not occur for a server-side death callback. Keep the
             // token in memory rather than silently discarding the only Heart.
@@ -137,7 +138,7 @@ public final class DeathTransferManager {
 
     private static void transferToPlayer(MinecraftServer server, ServerPlayerEntity deceased,
                                          ServerPlayerEntity killer, ItemStack heart) {
-        if (killer.getWorld() instanceof ServerWorld world) {
+        if (killer.getEntityWorld() instanceof ServerWorld world) {
             boolean inserted = killer.getInventory().insertStack(heart);
             if (inserted || heart.isEmpty()) {
                 killer.getInventory().markDirty();
@@ -183,7 +184,7 @@ public final class DeathTransferManager {
     }
 
     private static void dropAtDeath(MinecraftServer server, ServerPlayerEntity deceased, ItemStack heart) {
-        ServerWorld world = deceased.getWorld() instanceof ServerWorld serverWorld
+        ServerWorld world = deceased.getEntityWorld() instanceof ServerWorld serverWorld
                 ? serverWorld : server.getOverworld();
 
         SpawnResult result = spawnProtectedHeart(server, world, deceased.getX(), deceased.getY() + 0.25,
@@ -226,7 +227,7 @@ public final class DeathTransferManager {
         // Last-resort recovery: never silently lose the unique artifact if a
         // dimension refuses the original spawn during teardown or a race.
         ServerWorld overworld = server.getOverworld();
-        BlockPos spawnPos = overworld.getSpawnPos();
+        BlockPos spawnPos = overworld.getSpawnPoint().getPos();
         double fallbackX = spawnPos.getX() + 0.5;
         double fallbackY = spawnPos.getY() + 0.5;
         double fallbackZ = spawnPos.getZ() + 0.5;
@@ -254,7 +255,7 @@ public final class DeathTransferManager {
     private static void broadcastWardenRoar(MinecraftServer server) {
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             player.networkHandler.sendPacket(new PlaySoundS2CPacket(
-                    SoundEvents.ENTITY_WARDEN_ROAR,
+                    RegistryEntry.of(SoundEvents.ENTITY_WARDEN_ROAR),
                     SoundCategory.PLAYERS,
                     player.getX(), player.getY(), player.getZ(),
                     1.8F, 0.82F,
