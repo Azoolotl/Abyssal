@@ -26,7 +26,7 @@ public abstract class ProjectileEntityMixin {
                 || !(projectile instanceof ArrowEntity || projectile instanceof FireworkRocketEntity)
                 || !projectile.getCommandTags().contains(JuggernautWeaponEffects.explosiveCrossbowTag())
                 || !(projectile.getOwner() instanceof ServerPlayerEntity shooter)
-                || !(projectile.getWorld() instanceof ServerWorld)
+                || !(projectile.getEntityWorld() instanceof ServerWorld)
                 || !JuggernautUtil.hasHeart(shooter)) {
             return;
         }
