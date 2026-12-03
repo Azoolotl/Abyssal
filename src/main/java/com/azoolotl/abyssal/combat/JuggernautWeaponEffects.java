@@ -87,18 +87,18 @@ public final class JuggernautWeaponEffects {
 
     /** Large shockwave emitted when the Juggernaut lands a mace hit. */
     public static void maceHit(ServerPlayerEntity attacker, LivingEntity directTarget) {
-        if (!(attacker.getWorld() instanceof ServerWorld world) || !JuggernautUtil.hasHeart(attacker)) {
+        if (!(attacker.getEntityWorld() instanceof ServerWorld world) || !JuggernautUtil.hasHeart(attacker)) {
             return;
         }
 
-        Vec3d center = directTarget.getPos().add(0.0, directTarget.getHeight() * 0.35, 0.0);
+        Vec3d center = directTarget.getEntityPos().add(0.0, directTarget.getHeight() * 0.35, 0.0);
         applyMaceWave(attacker, world, center, MACE_SHOCKWAVE_RADIUS, 17.0F, 2.25, 1.25);
         breakShockwaveBlocks(attacker, world, center, 4, 60);
     }
 
     /** Strong ground impact when a Heart carrier lands while wielding a mace. */
     public static void maceGroundImpact(ServerPlayerEntity attacker, double fallDistance) {
-        if (!(attacker.getWorld() instanceof ServerWorld world) || !JuggernautUtil.hasHeart(attacker)) {
+        if (!(attacker.getEntityWorld() instanceof ServerWorld world) || !JuggernautUtil.hasHeart(attacker)) {
             return;
         }
 
@@ -130,7 +130,7 @@ public final class JuggernautWeaponEffects {
                 continue;
             }
 
-            Vec3d offset = victim.getPos().add(0.0, victim.getHeight() * 0.35, 0.0).subtract(center);
+            Vec3d offset = victim.getEntityPos().add(0.0, victim.getHeight() * 0.35, 0.0).subtract(center);
             double distance = offset.length();
             if (distance > radius) {
                 continue;
@@ -152,7 +152,7 @@ public final class JuggernautWeaponEffects {
 
     /** Axe passive: doubles shield wear, breaks the block stance, then blasts nearby foes away. */
     public static void axeShieldbreaker(ServerPlayerEntity attacker, PlayerEntity defender) {
-        if (!(attacker.getWorld() instanceof ServerWorld world)
+        if (!(attacker.getEntityWorld() instanceof ServerWorld world)
                 || !JuggernautUtil.hasHeart(attacker)
                 || !defender.isBlocking()) {
             return;
@@ -175,7 +175,7 @@ public final class JuggernautWeaponEffects {
         defender.getItemCooldownManager().set(Items.SHIELD.getDefaultStack(), 100);
         defender.damage(world, world.getDamageSources().playerAttack(attacker), 6.0F);
 
-        Vec3d center = defender.getPos().add(0.0, defender.getHeight() * 0.45, 0.0);
+        Vec3d center = defender.getEntityPos().add(0.0, defender.getHeight() * 0.45, 0.0);
         world.spawnParticles(ParticleTypes.EXPLOSION,
                 center.x, center.y, center.z, 1, 0.0, 0.0, 0.0, 0.0);
         world.spawnParticles(ParticleTypes.CRIT,
@@ -191,7 +191,7 @@ public final class JuggernautWeaponEffects {
             if (victim == attacker) {
                 continue;
             }
-            Vec3d away = victim.getPos().subtract(center);
+            Vec3d away = victim.getEntityPos().subtract(center);
             double distance = away.length();
             if (distance > 5.5) {
                 continue;
