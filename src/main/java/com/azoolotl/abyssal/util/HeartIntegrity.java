@@ -49,7 +49,7 @@ public final class HeartIntegrity {
     }
 
     private static void spawnRecoveredItem(ServerPlayerEntity player, ItemStack stack) {
-        if (!(player.getWorld() instanceof ServerWorld world)) {
+        if (!(player.getEntityWorld() instanceof ServerWorld world)) {
             return;
         }
         ItemEntity entity = new ItemEntity(world, player.getX(), player.getY() + 0.5, player.getZ(), stack);
