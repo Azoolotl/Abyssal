@@ -24,7 +24,7 @@ public abstract class ItemEntityMixin {
         entity.setInvulnerable(true);
         entity.setNeverDespawn();
 
-        World world = entity.getWorld();
+        World world = entity.getEntityWorld();
         if (entity.getY() < world.getBottomY() + 1.0) {
             entity.setPosition(entity.getX(), world.getBottomY() + 2.0, entity.getZ());
             entity.setVelocity(0.0, 0.0, 0.0);
