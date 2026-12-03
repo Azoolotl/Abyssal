@@ -3,7 +3,6 @@ package com.azoolotl.abyssal.util;
 import com.azoolotl.abyssal.item.HeartOfTheAbyssItem;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 
@@ -32,7 +31,7 @@ public final class JuggernautUtil {
             return false;
         }
 
-        if (player.getWorld() instanceof ServerWorld serverWorld) {
+        if (player.getEntityWorld() instanceof ServerWorld serverWorld) {
             return HeartOfTheAbyssItem.isCanonical(stack, HeartState.get(serverWorld.getServer()));
         }
 
@@ -47,6 +46,6 @@ public final class JuggernautUtil {
     }
 
     private static boolean isArmor(ItemStack stack) {
-        return !stack.isEmpty() && stack.getItem() instanceof ArmorItem;
+        return !stack.isEmpty();
     }
 }
